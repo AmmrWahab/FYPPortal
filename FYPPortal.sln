@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "fypportal.client", "fypportal.client\fypportal.client.esproj", "{998EE726-CF97-CA49-8531-6ACBFAAD36CD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FYPPortal.Server", "FYPPortal.Server\FYPPortal.Server.csproj", "{65CDA31E-9613-4213-B0BD-C8D5D31444A7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{998EE726-CF97-CA49-8531-6ACBFAAD36CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{998EE726-CF97-CA49-8531-6ACBFAAD36CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{998EE726-CF97-CA49-8531-6ACBFAAD36CD}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{998EE726-CF97-CA49-8531-6ACBFAAD36CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{998EE726-CF97-CA49-8531-6ACBFAAD36CD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{998EE726-CF97-CA49-8531-6ACBFAAD36CD}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{65CDA31E-9613-4213-B0BD-C8D5D31444A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{65CDA31E-9613-4213-B0BD-C8D5D31444A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{65CDA31E-9613-4213-B0BD-C8D5D31444A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{65CDA31E-9613-4213-B0BD-C8D5D31444A7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DA27A6A9-A5B1-49AE-84C9-FB15005365C5}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,115 @@
+.sv-wrapper {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Left Side with Background + Blue Overlay */
+.sv-left {
+    flex: 6;
+    position: relative;
+    background-image: url('/library.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+    .sv-left::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 123, 255, 0.2); /* transparent blue overlay */
+        z-index: 1;
+    }
+
+.sv-logo {
+    max-width: 320px;
+    width: 70%;
+    height: auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Right Side */
+.sv-right {
+    flex: 4;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.sv-heading {
+    font-size: 2.2rem;
+    color: #6a1b9a;
+    margin-bottom: 10px;
+}
+
+.sv-subtext {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+.sv-form {
+    width: 100%;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.sv-label {
+    text-align: left;
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.sv-input {
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+    .sv-input:focus {
+        border-color: #00bfff;
+        box-shadow: 0 0 5px #00bfff;
+    }
+
+.sv-forgot {
+    text-align: right;
+    font-size: 0.85rem;
+    color: #6a1b9a;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.sv-button {
+    background-color: #6a1b9a;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+    .sv-button:hover {
+        background-color: #53127b;
+    }

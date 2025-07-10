@@ -1,0 +1,209 @@
+﻿html, body, #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+    color: #222;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    padding: 0 40px 40px 40px;
+    box-sizing: border-box;
+}
+
+/* Purple Header */
+.header-strip {
+    background-color: #6a1b9a;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    border-radius: 0 0 10px 10px;
+}
+
+.logo-title-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 160px;
+    margin-right: 20px;
+}
+
+.university-info h1.uni-name {
+    margin: 0;
+    font-size: 2.2rem;
+}
+
+.university-info h3.campus-name {
+    margin: 5px 0;
+    font-weight: 400;
+    font-size: 1.4rem;
+}
+
+.download-btn-top {
+    background-color: #9c27b0;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+    .download-btn-top:hover {
+        background-color: #7b1fa2;
+    }
+
+/* Main Layout */
+.main-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    gap: 40px;
+}
+
+/* Campus Image Section */
+.campus-image-wrapper {
+    flex: 1;
+    min-width: 260px;
+    text-align: center;
+    margin-top: 0;
+}
+
+.campus-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.campus-img {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.campus-caption {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* FYP Portal title inside center-panel */
+.fyp-portal-title {
+    margin-bottom: 15px;
+}
+
+    .fyp-portal-title h2 {
+        font-size: 1.8rem;
+        color: #6a1b9a;
+        margin: 0;
+    }
+
+/* Cards Section */
+.center-panel {
+    flex: 2;
+    min-width: 300px;
+}
+
+.card-section-horizontal {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.user-card {
+    background-color: #f2e4fc;
+    padding: 20px 25px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 150px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    flex: 1;
+    transition: transform 0.3s;
+}
+
+    .user-card:hover {
+        transform: scale(1.05);
+        cursor: pointer;
+    }
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #6a1b9a;
+}
+
+.card-label {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* FYP Portal Description Section */
+.fyp-description {
+    margin-top: 20px;
+    max-width: 100%;
+}
+
+    .fyp-description p {
+        font-size: 0.95rem;
+        color: #333;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+
+/* CUI Intro (Right Panel) */
+.right-panel {
+    flex: 1;
+    min-width: 280px;
+    margin-top: 0;
+}
+
+.intro-heading {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.intro-text {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .main-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-section-horizontal {
+        justify-content: center;
+    }
+
+    .logo {
+        height: 120px;
+    }
+
+    .fyp-portal-title {
+        text-align: center;
+        margin-left: 0;
+    }
+}
