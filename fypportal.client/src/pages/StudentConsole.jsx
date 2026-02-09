@@ -9,7 +9,7 @@ function StudentConsole() {
     const [errorMessage, setErrorMessage] = useState('');
     const navigate = useNavigate();
 
-    // Format Roll Number as FA21-BSE-101 while typing
+    // Format roll number while typing (FA21-BSE-101)
     const handleRollChange = (e) => {
         let input = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
 
@@ -45,18 +45,29 @@ function StudentConsole() {
                 return;
             }
 
-            // ✅ Save full student info to localStorage
+            // ✅ Save full student info
             localStorage.setItem('studentRollNo', data.student.rollNo);
             localStorage.setItem('studentEmail', data.student.email);
+            localStorage.setItem('studentName', data.student.name);
 
-            // ✅ Navigate to CreateProject
-            navigate('/create-project');
+            // ✅ Now check if student is in accepted group
+            const checkGroupRes = await fetch(`http://localhost:5000/api/acceptedgroups/${encodeURIComponent(data.student.rollNo)}`);
+            const groupData = await checkGroupRes.json();
+
+            if (groupData && groupData.found && groupData.data) {
+                // 🎯 In a group: go to dashboard
+                navigate('/student-dashboard');
+            } else {
+                // 🆕 Not in group: go to create-project
+                navigate('/create-project');
+            }
 
         } catch (error) {
             console.error('Login error:', error);
             setErrorMessage('Network error. Could not log in.');
         }
     };
+
 
     return (
         <div className="sc-wrapper">

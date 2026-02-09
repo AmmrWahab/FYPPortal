@@ -1,0 +1,89 @@
+.hod-dashboard {
+    min-height: 100vh;
+    background: #f4f4f4;
+    font-family: Arial, sans-serif;
+}
+
+.hod-dashboard-wrapper {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Supervisor list */
+.supervisor-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: #eee;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+    .supervisor-row:hover {
+        background: #ddd;
+    }
+
+.sup-id {
+    font-weight: bold;
+    color: #4b0082;
+}
+
+.sup-name {
+    flex: 1;
+    margin-left: 10px;
+}
+
+.sup-count {
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* Popups */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.popup {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+}
+
+.group-row {
+    padding: 8px;
+    margin-top: 6px;
+    background: #f1f1f1;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+    .group-row:hover {
+        background: #e0e0e0;
+    }
+
+.hod-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.error-text {
+    color: #d32f2f;
+    font-size: 14px;
+    margin: 8px 0;
+}

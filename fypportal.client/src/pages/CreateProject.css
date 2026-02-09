@@ -25,7 +25,7 @@
 
 /* Resize logo to fit nicely inside top bar */
 .comsats-logo {
-    height: 150px; /* ✅ Fixed from 150px to match purple bar */
+    height: 150px;
     width: auto;
 }
 
@@ -39,23 +39,26 @@
     position: relative;
 }
 
-.notification-icon {
+/* Override existing styles */
+.notification-wrapper {
     font-size: 24px;
-    color: #ce93d8; /* Light purple bell icon */
+    color: white; /* 🔄 Match StudentDashboard */
     cursor: pointer;
 }
+
 
 /* Red Dot Indicator on Bell Icon */
 .notification-dot {
     position: absolute;
-    top: -5px;
-    right: -10px;
-    width: 10px;
+    top: 0px;
+    right: 0px;
     height: 10px;
+    width: 10px;
     background-color: red;
     border-radius: 50%;
-    border: 2px solid white;
+    z-index: 1;
 }
+
 
 /* Tab Buttons */
 .cp-buttons {
@@ -146,7 +149,6 @@
         }
 
 /* Notification Popup Styles */
-
 .notification-popup-overlay {
     position: fixed;
     top: 0;
@@ -185,11 +187,11 @@
     border: none;
     font-size: 24px;
     cursor: pointer;
-    color: #6a1b9a;
+    color: #FF0000;
 }
 
 .close-icon {
-    color: #6a1b9a;
+    color: #FF0000;
 }
 
 /* Scrollable Notification List */
@@ -215,4 +217,21 @@
         margin: 4px 0;
         font-size: 14px;
         color: #333;
+    }
+
+/* ✅ OK Button Style – This is the only change */
+.ok-button {
+    margin-top: 15px;
+    background-color: #4caf50; /* ✅ Green */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+    .ok-button:hover {
+        background-color: #388e3c; /* Darker green */
     }

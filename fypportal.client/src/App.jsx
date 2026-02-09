@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
 import logo from './logo.jpg';
@@ -10,6 +10,12 @@ import SupervisorConsole from './pages/SupervisorConsole';
 import SupervisorDashboard from './pages/SupervisorDashboard'; // ? NEW
 import HODConsole from './pages/HODConsole';
 import CreateProject from './pages/CreateProject';
+import StudentProgress from './pages/StudentProgress';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard'; // ✅
+import StudentDashboard from './pages/StudentDashboard'; // ✅
+import HODDashboard from './pages/HODDashboard';
+
 
 function Home() {
     return (
@@ -22,7 +28,12 @@ function Home() {
                         <h3 className="campus-name">Sahiwal Campus</h3>
                     </div>
                 </div>
-                <a href="/FYPPortal.apk" download className="download-btn-top">Download App</a>
+                <div className="button-stack">
+                    <a href="/FYPPortal.apk" download className="download-btn-top">Download App</a>
+                    <Link to="/admin" className="admin-btn-top">Admin Console</Link>
+                </div>
+
+
             </div>
 
             <div className="main-content">
@@ -84,6 +95,16 @@ function App() {
                 <Route path="/supervisor-dashboard" element={<SupervisorDashboard />} /> {/* ? NEW */}
                 <Route path="/hod" element={<HODConsole />} />
                 <Route path="/create-project" element={<CreateProject />} />
+                <Route path="/student-progress/:studentName" element={<StudentProgress />} />
+                <Route path="/admin" element={<AdminLogin />} />
+                <Route path="/admindashboard" element={<AdminDashboard />} /> {/* ✅ Required */}
+                <Route path="/student-dashboard" element={<StudentDashboard />} /> {/* ✅ Required */}
+                <Route path="/hod-dashboard" element={<HODDashboard />} />
+
+        
+
+
+
             </Routes>
         </Router>
     );

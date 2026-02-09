@@ -1,44 +1,44 @@
 // my-project/.eslintrc.json (example of a root config)
 {
-    "env": {
-        "browser": true, // Default for client-side
-        "es2021": true
+  "env": {
+    "browser": true, // Default for client-side
+    "es2021": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:react/recommended" // If you use React
+  ],
+  "parserOptions": {
+    "ecmaFeatures": {
+      "jsx": true
     },
-    "extends": [
-        "eslint:recommended",
-        "plugin:react/recommended" // If you use React
-    ],
-    "parserOptions": {
-        "ecmaFeatures": {
-            "jsx": true
-        },
-        "ecmaVersion": 2021,
-        "sourceType": "module" // Default for client-side ES Modules
-    },
-    "settings": {
-        "react": {
-            "version": "detect"
-        }
-    },
-    "rules": {
-        // Your client-side specific rules
-    },
-    "overrides": [
-        {
-            // This override applies to files within the 'backend' directory
-            "files": [ "backend/**/*.js" ],
-            "env": {
-                "node": true, // Enable Node.js environment
-                "browser": false // Disable browser environment
-            },
-            "parserOptions": {
-                "sourceType": "commonjs", // Crucial for 'require'
-                "ecmaVersion": 2021
-            },
-            "rules": {
-                // Any backend-specific ESLint rules, e.g.,
-                // "no-console": "off"
-            }
-        }
-    ]
+    "ecmaVersion": 2021,
+    "sourceType": "module" // Default for client-side ES Modules
+  },
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  },
+  "rules": {
+    // Your client-side specific rules
+  },
+  "overrides": [
+    {
+      // This override applies to files within the 'backend' directory
+      "files": ["backend/**/*.js"],
+      "env": {
+        "node": true, // Enable Node.js environment
+        "browser": false // Disable browser environment
+      },
+      "parserOptions": {
+        "sourceType": "commonjs", // Crucial for 'require'
+        "ecmaVersion": 2021
+      },
+      "rules": {
+        // Any backend-specific ESLint rules, e.g.,
+        // "no-console": "off"
+      }
+    }
+  ]
 }

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import './SupervisorConsole.css';
 import comsatsLogo from '../COMSATS.png';
 
+
 function SupervisorConsole() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -18,26 +19,18 @@ function SupervisorConsole() {
             });
 
             const data = await response.json();
-
+            console.log("📦 Supervisor login response:", data);
             if (!response.ok) {
                 setError(data.message || 'Login failed');
                 return;
             }
 
-            // ✅ Fetch full supervisor data including _id
-            const supervisorResponse = await fetch(`http://localhost:5000/api/supervisors?email=${encodeURIComponent(email)}`);
-            const supervisors = await supervisorResponse.json();
-            const selectedSupervisor = supervisors.find(s => s.email === email);
+            // ✅ Save supervisor info directly from login response
+            localStorage.setItem('supervisorId', data.supervisorId); // ✅ must be "#1", "#2"
 
-            if (!selectedSupervisor) {
-                setError('Supervisor not found');
-                return;
-            }
+            localStorage.setItem('supervisorName', data.name);
+            localStorage.setItem('supervisorEmail', data.email);
 
-            // ✅ Save supervisor details to localStorage
-            localStorage.setItem('supervisorId', selectedSupervisor._id);
-            localStorage.setItem('supervisorName', selectedSupervisor.name);
-            localStorage.setItem('supervisorEmail', selectedSupervisor.email);
 
             // ✅ Navigate to dashboard
             navigate('/supervisor-dashboard');
@@ -47,6 +40,7 @@ function SupervisorConsole() {
             setError('Network error. Please try again.');
         }
     };
+
 
     return (
         <div className="sv-wrapper">

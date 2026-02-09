@@ -1,40 +1,374 @@
-.student-dashboard-wrapper {
-    padding: 20px;
-    font-family: Arial, sans-serif;
+/* === Overall Page Layout === */
+.student-dashboard {
     min-height: 100vh;
-    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+}
+
+/* === Top Purple Strip === */
+.top-strip {
+    background-color: purple;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin: 40px auto 0 auto;
+    width: 95%;
+    border-radius: 8px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.strip-content {
+    display: flex;
+    align-items: center;
+}
+
+.comsats-logo {
+    height: 150px;
+    margin-top: -8px;
+    margin-right: 12px;
+}
+
+.comsats-text {
+    font-size: 30px;
+    font-weight: 600;
+    color: white;
+    white-space: nowrap;
+}
+
+.notification-icon {
+    cursor: pointer;
+    color: white;
+    font-size: 24px;
+}
+
+/* Notification Popup */
+.notification-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.notification-popup {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
     text-align: center;
 }
 
-.group-info {
-    margin-top: 20px;
-    background: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    .notification-popup h3 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .notification-popup p {
+        font-size: 16px;
+        color: #555;
+    }
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #666;
+    cursor: pointer;
 }
 
-.dashboard-actions button {
-    margin: 10px;
-    padding: 10px 20px;
+
+/* Sub Heading */
+.sub-heading {
+    text-align: center;
+    margin-top: 20px;
+}
+
+    .sub-heading h2 {
+        font-size: 26px;
+        color: #4b0082;
+        font-weight: bold;
+    }
+
+/* === Main Content Wrapper === */
+.student-dashboard-wrapper {
+    padding: 20px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* === Reusable Card === */
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    text-align: left;
+}
+
+    .card h3 {
+        font-size: 20px;
+        color: #4b0082;
+        margin-bottom: 15px;
+    }
+
+/* === Member Info === */
+.member-box {
+    margin-bottom: 10px;
+}
+
+/* Clickable Roll Numbers */
+.clickable-roll {
+    cursor: pointer;
+    color: #5e35b1;
+    text-decoration: underline;
+    margin: 6px 0;
+}
+
+    .clickable-roll:hover {
+        color: #4a148c;
+    }
+
+/* Upload Section */
+input[type="file"] {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.card button {
     background-color: #5e35b1;
     color: white;
     border: none;
-    border-radius: 4px;
+    padding: 10px;
+    border-radius: 5px;
     cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
 }
 
-    .dashboard-actions button:hover {
+    .card button:hover {
         background-color: #4a148c;
     }
 
-.action-button {
-    margin-top: 20px;
-    background-color: #ef5350;
+/* Recent Upload Text */
+.card p strong {
+    display: block;
+    margin-top: 10px;
+}
+
+/* Ask a Question */
+.card textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    resize: vertical;
+    margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .comsats-text {
+        font-size: 22px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+    }
+
+    .student-dashboard-wrapper {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+}
+/* === Accept Button Green === */
+.accept-btn {
+    background-color: #28a745; /* Green */
     color: white;
     border: none;
-    padding: 12px 24px;
-    font-size: 16px;
-    border-radius: 4px;
+    padding: 8px 14px;
+    border-radius: 5px;
     cursor: pointer;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+    .accept-btn:hover {
+        background-color: #218838; /* Darker green on hover */
+    }
+
+/* === Reject Button Red (Optional) */
+.reject-btn {
+    background-color: #dc3545; /* Red */
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+    .reject-btn:hover {
+        background-color: #c82333; /* Darker red on hover */
+    }
+.card ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+    .card ul li {
+        margin-bottom: 6px;
+        list-style-type: disc;
+    }
+
+
+/* === Top Icons Wrapper === */
+.top-icons {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+/* Red dot */
+.red-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+/* Menu icon */
+.menu-icon {
+    cursor: pointer;
+}
+
+/* Dropdown menu */
+.menu-dropdown {
+    position: absolute;
+    top: 90px;
+    right: 40px;
+    width: 260px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 15px;
+    z-index: 1000;
+}
+
+    .menu-dropdown button {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 10px;
+        text-align: left;
+        cursor: pointer;
+        font-size: 15px;
+        border-radius: 6px;
+    }
+
+        .menu-dropdown button:hover {
+            background: #f0f0f0;
+        }
+
+/* Back button */
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Menu content */
+.menu-content h4 {
+    margin-bottom: 10px;
+    color: #4b0082;
+}
+
+.menu-content p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.menu-notification-title {
+    padding: 10px;
+    margin-bottom: 6px;
+    background: #f3e9ff;
+    border-left: 4px solid #5e35b1;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #4b0082;
+}
+
+    .menu-notification-title:hover {
+        background: #e6d9ff;
+    }
+
+
+.menu-doc-card {
+    background: #f5f0ff;
+    border-left: 4px solid #5e35b1;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.doc-name {
+    font-weight: 600;
+    color: #4b0082;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.doc-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.open-btn,
+.download-btn {
+    background: #5e35b1;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.download-btn {
+    background: #2e7d32;
+}
+
+.open-btn:hover {
+    background: #4a148c;
+}
+
+.download-btn:hover {
+    background: #1b5e20;
 }
